@@ -10,7 +10,7 @@ interface Props extends React.PropsWithChildren{
 
 const NavBar:React.FC<Props> = ({title, children}) => {
     return (
-        <Box sx={{ flexGrow: 1 }}>
+        <Box sx={{ flexGrow: 1 , marginBottom: '20px'}}>
             <AppBar position="static">
                 <Toolbar>
                     <Typography variant="h6" component={NavLink} to='/' sx={{ flexGrow: 1, color: '#fff', textDecoration: 'none' }}>
