@@ -1,6 +1,6 @@
 import type {DishesApi, DishesMutation, IDishes} from "../types";
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
-import {axiosApi} from "./axiosApi.ts";
+import {axiosApi} from "../axiosApi.ts";
 import type {AppDispatch} from "./store/store.ts";
 
 interface DishesState {

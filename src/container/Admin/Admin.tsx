@@ -1,18 +1,16 @@
-import NavBar from "../../components/NavBar/NavBar.tsx";
-import {Button} from "@mui/material";
 import AllDishes from "../../components/AllDishes/AllDishes.tsx";
+import NavBarForAdmin from "../../components/NavBarForAdmin/NavBarForAdmin.tsx";
+
 
 
 const Admin = () => {
     return (
         <>
-            <NavBar title='Turtle Pizza Admin'>
-                <Button color="inherit">Dishes</Button>
-                <Button color="inherit">Orders</Button>
-            </NavBar>
+            <NavBarForAdmin/>
             <AllDishes/>
         </>
     );
+
 };
 
 export default Admin;

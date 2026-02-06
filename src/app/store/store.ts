@@ -1,9 +1,11 @@
 import {configureStore} from "@reduxjs/toolkit";
 import {dishesReducer} from "../DishesSlice.ts";
+import {cartReducer} from "../CartSlice.tsx";
 
 export  const store = configureStore({
     reducer: {
         dishes: dishesReducer,
+        cart: cartReducer,
     }
 });
 

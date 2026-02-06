@@ -15,3 +15,14 @@ export interface DishesMutation {
 export  interface DishesApi {
     [key: string]: DishesMutation;
 }
+
+export interface CartDish {
+    dish: IDishes,
+    count: number;
+}
+
+export interface OrderMutation {
+    name: string;
+    address: string;
+    phone: string;
+}

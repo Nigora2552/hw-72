@@ -5,7 +5,7 @@ import {useAppDispatch, useAppSelector} from "../../app/hooks.ts";
 import {selectDishes, selectLoading} from "../../app/SelectDishes.ts";
 import {useEffect} from "react";
 import {fetchAllDishes} from "../../app/DishesSlice.ts";
-import CardDish from "../CardDish/CardDish.tsx";
+import CardDish from "./CardDish.tsx";
 
 const AllDishes = () => {
     const loading = useAppSelector(selectLoading);
