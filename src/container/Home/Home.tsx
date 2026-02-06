@@ -4,13 +4,14 @@ import {selectDishes, selectLoading} from "../../app/SelectDishes.ts";
 import {Button, CircularProgress} from "@mui/material";
 import {useEffect, useState} from "react";
 import {fetchAllDishes} from "../../app/DishesSlice.ts";
-import {onDelete, selectCartDishes} from "../../app/CartSlice.tsx";
+import {addDishToOrder, onDeleteDishInCart, selectCartDishes} from "../../app/CartSlice.tsx";
 import CardFromUser from "../../components/CardFromUser/CardFromUser.tsx";
 import Modal from "../../components/UI/Modal/Modal.tsx";
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {NavLink} from "react-router-dom";
 import FormForModal from "../../components/FormForModal/FormForModal.tsx";
+import {toast} from "react-toastify";
+import type {OrderDishFormate} from "../../types";
 
 
 const Home = () => {
@@ -32,6 +33,19 @@ const Home = () => {
         return acc;
     }, 150);
 
+    const formateCart = () => {
+        const ordersUser: OrderDishFormate[] = [];
+        cartDishes.map(cartDish => {
+            const data = {
+                id: cartDish.dish.id,
+                count: cartDish.count
+            }
+            ordersUser.push(data)
+        })
+        dispatch(addDishToOrder(ordersUser));
+        toast.success('Order will be send!')
+        setShowModal(false)
+    }
 
     useEffect(() => {
         dispatch(fetchAllDishes())
@@ -71,12 +85,12 @@ const Home = () => {
                         <div>
                             <span>{dish.dish.price}</span>
                             <IconButton aria-label="delete" size="small">
-                                <DeleteIcon fontSize="inherit" onClick={() => dispatch(onDelete(dish.dish.id))}/>
+                                <DeleteIcon fontSize="inherit" onClick={() => dispatch(onDeleteDishInCart(dish.dish.id))}/>
                             </IconButton>
                         </div>
                     </div>
                 ))}
-                <div style={{padding: '0 8px 0',marginTop: '20px'}}>
+                <div style={{padding: '0 8px 0', marginTop: '20px'}}>
                     <p>delivery 150KGS</p>
                     <p>Total {totalPriceWithDeliver} KGS</p>
                 </div>
@@ -85,7 +99,7 @@ const Home = () => {
                 </div>
                 <Button sx={{marginBottom: '10px'}} fullWidth variant="outlined"
                         onClick={() => setShowModal(false)}>Cancel</Button>
-                <Button fullWidth variant="outlined" component={NavLink} to='/admin/orders'>Order</Button>
+                <Button fullWidth variant="outlined" onClick={formateCart}>Order</Button>
             </Modal>
 
         </>

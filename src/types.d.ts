@@ -21,6 +21,11 @@ export interface CartDish {
     count: number;
 }
 
+export interface OrderDishFormate {
+    id: string;
+    count: number;
+}
+
 export interface OrderMutation {
     name: string;
     address: string;
