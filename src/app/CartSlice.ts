@@ -41,7 +41,9 @@ const cartSlice = createSlice({
             if (findDish && findDish.count > 1) {
                 state.cartDishes = state.cartDishes.map(cartDish => {
                     if (cartDish.dish.id === id) {
-                        return {...cartDish, count: cartDish.count - 1}
+                        return {
+                            ...cartDish,
+                            count: cartDish.count - 1}
                     }
                     return cartDish;
                 })

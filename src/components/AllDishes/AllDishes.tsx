@@ -6,6 +6,7 @@ import {selectDishes, selectLoading} from "../../app/SelectDishes.ts";
 import {useEffect} from "react";
 import {fetchAllDishes} from "../../app/DishesSlice.ts";
 import CardDish from "./CardDish.tsx";
+import NavBarForAdmin from "../NavBarForAdmin/NavBarForAdmin.tsx";
 
 const AllDishes = () => {
     const loading = useAppSelector(selectLoading);
@@ -17,19 +18,23 @@ const AllDishes = () => {
     }, [dispatch]);
 
     return (
-        <Box maxWidth='lg' sx={{margin: '0 auto'}}>
-            <Box maxWidth='lg' sx={{display: 'flex', justifyContent: 'space-between', marginBottom: '40px'}}>
-                <h1>Dishes</h1>
-                <Button sx={{alignSelf: 'center'}} variant='outlined' component={NavLink} to='/admin/dishes/add-dish'>Add new Dish</Button>
+        <>
+            <NavBarForAdmin/>
+            <Box maxWidth='lg' sx={{margin: '0 auto'}}>
+                <Box maxWidth='lg' sx={{display: 'flex', justifyContent: 'space-between', marginBottom: '40px'}}>
+                    <h1>Dishes</h1>
+                    <Button sx={{alignSelf: 'center'}} variant='outlined' component={NavLink}
+                            to='/admin/dishes/add-dish'>Add new Dish</Button>
+                </Box>
+                {loading && <CircularProgress/>}
+                {!loading && dishes.length === 0 && <p>Dishes not yet</p>}
+                {dishes && dishes.length > 0 && (
+                    dishes.map(dish => (
+                        <CardDish key={dish.id} dish={dish}/>
+                    ))
+                )}
             </Box>
-            {loading && <CircularProgress/>}
-            {!loading && dishes.length === 0 && <p>Dishes not yet</p>}
-            {dishes && dishes.length > 0  && (
-                dishes.map(dish => (
-                    <CardDish key={dish.id} dish={dish}/>
-                ))
-            )}
-        </Box>
+        </>
     );
 };
 

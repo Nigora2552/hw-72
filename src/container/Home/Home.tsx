@@ -4,12 +4,11 @@ import {selectDishes, selectLoading} from "../../app/SelectDishes.ts";
 import {Button, CircularProgress} from "@mui/material";
 import {useEffect, useState} from "react";
 import {fetchAllDishes} from "../../app/DishesSlice.ts";
-import {addDishToOrder, onDeleteDishInCart, selectCartDishes} from "../../app/CartSlice.tsx";
+import {addDishToOrder, onDeleteDishInCart, selectCartDishes} from "../../app/CartSlice.ts";
 import CardFromUser from "../../components/CardFromUser/CardFromUser.tsx";
 import Modal from "../../components/UI/Modal/Modal.tsx";
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
-import FormForModal from "../../components/FormForModal/FormForModal.tsx";
 import {toast} from "react-toastify";
 import type {OrderDishFormate} from "../../types";
 
@@ -22,8 +21,8 @@ const Home = () => {
     const [showModal, setShowModal] = useState<boolean>(false)
 
 
-    const total = cartDishes.reduce((acc, dish) => {
-        acc += dish.dish.price * dish.count;
+    const total = cartDishes.reduce((acc, cartDish) => {
+        acc += cartDish.dish.price * cartDish.count;
         return acc;
     }, 0);
 
@@ -71,7 +70,7 @@ const Home = () => {
 
             <Modal show={showModal}>
                 <h3 className='text-center'>Your order:</h3>
-                {cartDishes.map(dish => (
+                {cartDishes && cartDishes.map(dish => (
                     <div key={dish.dish.id} style={{
                         padding: '0 8px 0',
                         display: 'flex',
@@ -85,7 +84,10 @@ const Home = () => {
                         <div>
                             <span>{dish.dish.price}</span>
                             <IconButton aria-label="delete" size="small">
-                                <DeleteIcon fontSize="inherit" onClick={() => dispatch(onDeleteDishInCart(dish.dish.id))}/>
+                                <DeleteIcon
+                                    fontSize="inherit"
+                                    onClick={() => dispatch(onDeleteDishInCart(dish.dish.id))}
+                                />
                             </IconButton>
                         </div>
                     </div>
@@ -95,7 +97,6 @@ const Home = () => {
                     <p>Total {totalPriceWithDeliver} KGS</p>
                 </div>
                 <div className='px-2'>
-                    <FormForModal/>
                 </div>
                 <Button sx={{marginBottom: '10px'}} fullWidth variant="outlined"
                         onClick={() => setShowModal(false)}>Cancel</Button>

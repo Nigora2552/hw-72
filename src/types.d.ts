@@ -21,13 +21,23 @@ export interface CartDish {
     count: number;
 }
 
+
+export interface Customer {
+    name: string;
+    address: string;
+    phone: string;
+}
+
 export interface OrderDishFormate {
     id: string;
     count: number;
 }
-
-export interface OrderMutation {
+export interface OrderApi {
+    [key: string]: OrderDishFormate
+}
+export interface OrderFullInfo {
+    id: string;
     name: string;
-    address: string;
-    phone: string;
+    price: number;
+    count: number;
 }

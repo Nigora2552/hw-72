@@ -1,7 +1,7 @@
 import {Paper} from "@mui/material";
 import type {IDishes} from "../../types";
 import {useAppDispatch} from "../../app/hooks.ts";
-import {addDishToCart} from "../../app/CartSlice.tsx";
+import {addDishToCart} from "../../app/CartSlice.ts";
 
 interface Props {
     dish: IDishes;
